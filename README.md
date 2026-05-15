@@ -2,6 +2,7 @@ Enterprise Authentication & Phone Intelligence Platform
 A production-ready, portfolio-grade project demonstrating enterprise-level practices in web authentication and telecommunications data processing.
 
 Features
+
 Task 2: Secure Authentication System (PHP + MySQL)
 Secure user registration and login
 Password hashing with password_hash()
@@ -11,6 +12,7 @@ CSRF protection
 Input validation and sanitization
 Clean, responsive UI (Tailwind CSS)
 Professional error handling
+
 Task 3: Network Service Provider Detection (Python)
 Detects mobile carrier from phone number
 Supports international numbers
@@ -24,20 +26,21 @@ Database: MySQL 8.0
 Frontend: Tailwind CSS 3.4
 Python Libraries: phonenumbers, Flask (for API)
 Project Structure
-text
+
 
 .
 ├── auth-system/           # PHP Login & Registration System
 ├── phone-detector/        # Python Carrier Detection Service
 ├── README.md
 └── docker-compose.yml     # (Optional) Easy setup
+
 Quick Start
 1. PHP Authentication System
 Bash
 
 cd auth-system
 # Set up your database (see config/database.php)
-# Run on any PHP server (XAMPP, Laragon, or `php -S localhost:8000 -t public`)
+
 2. Python Phone Detector
 Bash
 
