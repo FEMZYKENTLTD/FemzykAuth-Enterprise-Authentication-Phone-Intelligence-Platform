@@ -1,0 +1,61 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aetherauth_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: enterprise_auth
+      MYSQL_USER: aetherauth_user
+      MYSQL_PASSWORD: aetherauth_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./auth-system/database.sql:/docker-entrypoint-initdb.d/001_database.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  php-app:
+    build: ./auth-system
+    container_name: aetherauth_php
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./auth-system:/var/www/html
+    environment:
+      DB_HOST: mysql
+      DB_NAME: enterprise_auth
+      DB_USER: aetherauth_user
+      DB_PASSWORD: aetherauth_pass
+      PYTHON_API_URL: http://python-api:5000
+    depends_on:
+      mysql:
+        condition: service_healthy
+      python-api:
+        condition: service_started
+
+  python-api:
+    build: ./phone-detector
+    container_name: aetherauth_python
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./phone-detector:/app
+    environment:
+      FLASK_ENV: development
+      DB_HOST: mysql
+      DB_NAME: enterprise_auth
+      DB_USER: aetherauth_user
+      DB_PASSWORD: aetherauth_pass
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

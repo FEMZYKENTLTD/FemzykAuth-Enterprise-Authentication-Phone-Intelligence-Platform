@@ -1,0 +1,4 @@
+phonenumbers
+Flask
+Flask-CORS
+mysql-connector-python

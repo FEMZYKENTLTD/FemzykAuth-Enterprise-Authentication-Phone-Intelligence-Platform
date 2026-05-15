@@ -1,0 +1,18 @@
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    fullname VARCHAR(150),
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS phone_lookups (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    phone_number VARCHAR(80) NOT NULL,
+    region VARCHAR(10),
+    valid_number BOOLEAN DEFAULT FALSE,
+    country VARCHAR(120),
+    carrier VARCHAR(120),
+    number_type VARCHAR(80),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

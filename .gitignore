@@ -1,0 +1,21 @@
+# PHP
+auth-system/config/database.php
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+venv/
+env/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
